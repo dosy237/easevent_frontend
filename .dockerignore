@@ -1,0 +1,13 @@
+node_modules/
+.expo/
+dist/
+web-build/
+android/
+ios/
+.git/
+.env
+.env*.local
+google-services.json
+*.md
+Dockerfile
+docker-compose.yml

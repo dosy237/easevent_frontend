@@ -1,0 +1,17 @@
+# Version web de l'application en local : http://localhost:8080
+#
+#   docker compose up --build
+#
+# L'API doit tourner à côté (dépôt backend, docker-compose.dev.yml → http://localhost:8003).
+# Autre adresse d'API : EXPO_PUBLIC_API_URL=https://... docker compose up --build
+name: easevent-web
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        EXPO_PUBLIC_API_URL: ${EXPO_PUBLIC_API_URL:-http://localhost:8003}
+    image: easevent-web
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
